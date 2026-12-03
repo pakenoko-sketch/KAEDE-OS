@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <title>KAEDE OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ロック画面 -->
+  <section id="lock">
+    <div class="lockbox">
+      <div class="logo">KAEDE OS</div>
+      <div id="lt" class="clock"></div>
+      <div id="ld" class="date"></div>
+    </div>
+
+    <div id="swipe" class="swipe">
+      <div class="arrow">↑</div>
+      スワイプして開始
+    </div>
+  </section>
+
+  <!-- パスワード画面 -->
+  <section id="passScreen">
+    <div class="passbox">
+      <div class="lockicon">🔒</div>
+
+      <h2 id="passTitle">パスワード</h2>
+
+      <p id="passDescription">
+        パスワードを入力してください。
+      </p>
+
+      <input
+        id="passInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="••••"
+      >
+
+      <button id="passAction" onclick="submitPasscode()">
+        ロックを解除
+      </button>
+
+      <div id="passError"></div>
+    </div>
+  </section>
+
+  <!-- ホーム画面 -->
+  <section id="home">
+
+    <div class="head">
+      <div>
+        <div class="brand">KAEDE OS</div>
+        <div id="hd" class="date"></div>
+      </div>
+
+      <div id="ht" class="homeclock"></div>
+    </div>
+
+    <!-- 天気 -->
+    <div id="weather">
+      <div>
+        <div class="weather-location">📍 現在地</div>
+        <div id="locationText">位置情報を取得中…</div>
+      </div>
+
+      <div id="weatherText">🌤️ 読み込み中…</div>
+    </div>
+
+    <!-- アプリ一覧 -->
+    <div class="apps">
+
+      <button class="app" onclick="openCal()">
+        <div class="ico">📅</div>
+        <span>カレンダー</span>
+      </button>
+
+      <button class="app">
+        <div class="ico">🕐</div>
+        <span>時計</span>
+      </button>
+
+      <button class="app">
+        <div class="ico">🗺️</div>
+        <span>マップ</span>
+      </button>
+
+      <button class="app">
+        <div class="ico">🎵</div>
+        <span>音楽</span>
+      </button>
+
+      <button class="app">
+        <div class="ico">📝</div>
+        <span>メモ</span>
+      </button>
+
+      <button class="app">
+        <div class="ico">⚙️</div>
+        <span>設定</span>
+      </button>
+
+    </div>
+
+    <!-- 今日の予定 -->
+    <button class="today" onclick="openCal()">
+      <h3>📅 今日の予定</h3>
+      <div id="today"></div>
+    </button>
+
+  </section>
+
+  <!-- カレンダー画面 -->
+  <section id="cal">
+
+    <div class="calhead">
+      <button class="back" onclick="closeCal()">‹ 戻る</button>
+
+      <button class="nav" onclick="prevMonth()">‹</button>
+
+      <div id="mt" class="month"></div>
+
+      <button class="nav" onclick="nextMonth()">›</button>
+    </div>
+
+    <div class="week">
+      <div>日</div>
+      <div>月</div>
+      <div>火</div>
+      <div>水</div>
+      <div>木</div>
+      <div>金</div>
+      <div>土</div>
+    </div>
+
+    <div id="days" class="days"></div>
+
+    <div class="panel">
+
+      <div class="actions">
+        <button class="action" onclick="todayMonth()">今日</button>
+
+        <button class="action" onclick="addOpen()">
+          ＋ 予定を追加
+        </button>
+
+        <button class="action" onclick="document.getElementById('ics').click()">
+          同期
+        </button>
+      </div>
+
+      <input
+        id="ics"
+        type="file"
+        accept=".ics,text/calendar"
+        style="display:none"
+        onchange="importICS(event)"
+      >
+
+      <div class="hint">
+        iPhoneのカレンダーから書き出した
+        .icsファイルを読み込めます。
+      </div>
+
+    </div>
+
+    <div id="list" class="panel"></div>
+
+  </section>
+
+  <!-- 予定追加画面 -->
+  <div id="modal">
+
+    <div class="sheet">
+
+      <h2>予定を追加</h2>
+
+      <input
+        id="title"
+        class="input"
+        placeholder="予定名"
+      >
+
+      <input
+        id="date"
+        class="input"
+        type="date"
+      >
+
+      <input
+        id="time"
+        class="input"
+        type="time"
+      >
+
+      <button class="save" onclick="addEvent()">
+        保存
+      </button>
+
+      <button class="cancel" onclick="addClose()">
+        キャンセル
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
